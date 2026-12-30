@@ -2,6 +2,12 @@
 
 Give it your product and ideal customer profile and Relay runs a five-step AI playbook that produces a prospecting plan and draft outreach. Built for technology, insurance and other sales teams.
 
+![A completed run](docs/screenshots/run.png)
+
+**Walkthrough (demo mode, no API key):**
+
+![Demo mode walkthrough](docs/screenshots/demo.gif)
+
 ## Features
 
 - Six prebuilt playbooks with editable prompts
@@ -13,14 +19,16 @@ Relay drafts strategy and messages. It does not research real prospects, send ou
 
 ## Run it locally
 
-You need Node.js 22.9+, [pnpm](https://pnpm.io/installation), PostgreSQL (Docker Compose file included) and an [OpenAI](https://platform.openai.com) API key. Unix shell (macOS, Linux, or WSL).
+You need Node.js 22.9+, [pnpm](https://pnpm.io/installation), PostgreSQL (Docker Compose file included). An [OpenAI](https://platform.openai.com) API key is optional.
+
+**Demo mode:** with no key, every playbook still runs and returns sample steps built from templates and your inputs, labelled as demo output. No AI model is called. Unix shell (macOS, Linux, or WSL).
 
 ```bash
 git clone https://github.com/saahilkapoorr/relay-gtm.git
 cd relay-gtm
 pnpm install
 docker compose up -d
-cp .env.example .env    # add your OpenAI key
+cp .env.example .env    # optional: add your OpenAI key for real AI output
 pnpm db:push
 pnpm dev
 ```
