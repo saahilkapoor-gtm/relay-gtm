@@ -1,0 +1,188 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /gtm/dashboard:
+    get:
+      operationId: getDashboard
+      responses:
+        "200":
+          description: Workspace totals
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Dashboard" }
+  /gtm/templates:
+    get:
+      operationId: listTemplates
+      responses:
+        "200":
+          description: Playbooks
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/AgentTemplate" } }
+  /gtm/templates/{id}:
+    patch:
+      operationId: updateTemplate
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TemplateInput" }
+      responses:
+        "200":
+          description: Saved prompt
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AgentTemplate" }
+  /gtm/runs:
+    get:
+      operationId: listRuns
+      responses:
+        "200":
+          description: Run history
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/AgentRun" } }
+    post:
+      operationId: createRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RunInput" }
+      responses:
+        "201":
+          description: Started
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AgentRun" }
+  /gtm/runs/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getRun
+      responses:
+        "200":
+          description: Run with step outputs
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AgentRun" }
+    delete:
+      operationId: deleteRun
+      responses:
+        "204": { description: Deleted }
+  /gtm/connections:
+    get:
+      operationId: listConnections
+      responses:
+        "200":
+          description: Connection catalog, not connected until authorized
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Connection" } }
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  schemas:
+    Dashboard:
+      type: object
+      required: [totalRuns, completedRuns, runningRuns, generatedSteps, templateCount, connectedTools]
+      properties:
+        totalRuns: { type: integer }
+        completedRuns: { type: integer }
+        runningRuns: { type: integer }
+        generatedSteps: { type: integer }
+        templateCount: { type: integer }
+        connectedTools: { type: integer }
+    AgentTemplate:
+      type: object
+      required: [id, name, description, industry, category, prompt, steps, featured]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        industry: { type: string }
+        category: { type: string }
+        prompt: { type: string }
+        steps: { type: array, items: { type: string } }
+        featured: { type: boolean }
+    TemplateInput:
+      type: object
+      required: [prompt]
+      properties:
+        prompt: { type: string, minLength: 10, maxLength: 8000 }
+    RunInput:
+      type: object
+      required: [templateId, name, product, icp, industry]
+      properties:
+        templateId: { type: string }
+        name: { type: string, minLength: 1, maxLength: 120 }
+        product: { type: string, minLength: 10, maxLength: 5000 }
+        icp: { type: string, minLength: 10, maxLength: 5000 }
+        industry: { type: string, minLength: 1, maxLength: 100 }
+        context: { type: string, maxLength: 12000 }
+    RunStep:
+      type: object
+      required: [index, name, status, output]
+      properties:
+        index: { type: integer }
+        name: { type: string }
+        status: { type: string, enum: [pending, running, completed, failed] }
+        output: { type: string }
+    AgentRun:
+      type: object
+      required: [id, name, templateId, templateName, product, icp, industry, context, status, steps, createdAt, error, isSample]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        templateId: { type: string }
+        templateName: { type: string }
+        product: { type: string }
+        icp: { type: string }
+        industry: { type: string }
+        context: { type: string }
+        status: { type: string, enum: [running, completed, failed] }
+        steps: { type: array, items: { $ref: "#/components/schemas/RunStep" } }
+        createdAt: { type: string }
+        error: { type: string }
+        isSample: { type: boolean }
+    Connection:
+      type: object
+      required: [id, name, description, category, status, setupInstructions]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        category: { type: string }
+        status: { type: string }
+        setupInstructions: { type: string }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
