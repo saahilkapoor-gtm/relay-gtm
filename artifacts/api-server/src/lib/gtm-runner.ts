@@ -4,6 +4,10 @@ import { openai } from "@workspace/integrations-openai-ai-server";
 import { batchProcess } from "@workspace/integrations-openai-ai-server/batch";
 import { logger } from "./logger";
 
+import { demoStep } from "./demo";
+
+// No key: fill each step from templates so the app still works end to end.
+const demoMode = !process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
 const active = new Set<string>();
 export function startRun(row: GtmRunRow): void {
   if (active.has(row.id)) return;
@@ -21,7 +25,7 @@ async function execute(row: GtmRunRow): Promise<void> {
       steps[i].status = "running";
       await db.update(gtmRuns).set({ steps }).where(eq(gtmRuns.id, row.id));
       const prior = steps.slice(0, i).map(s => `${s.name}:\n${s.output}`).join("\n\n");
-      const [output] = await batchProcess([i], async () => {
+      const [output] = demoMode ? [demoStep(i, row)] : await batchProcess([i], async () => {
         const completion = await openai.chat.completions.create({
           model: "gpt-5.4-mini",
           max_completion_tokens: 8192,
