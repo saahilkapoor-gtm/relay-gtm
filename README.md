@@ -1,5 +1,7 @@
 # Relay: GTM agent workspace
 
+**[Try the live demo](https://saahilkapoorr.github.io/demos/relay/)** (no login, made-up data, saved only in your browser)
+
 Give it your product and ideal customer profile and Relay runs a five-step AI playbook that produces a prospecting plan and draft outreach. Built for technology, insurance and other sales teams.
 
 ![A completed run](docs/screenshots/run.png)
