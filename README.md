@@ -1,6 +1,8 @@
 # Relay: GTM agent workspace
 
-**[Try the live demo](https://saahilkapoorr.github.io/demos/relay/)** (no login, made-up data, saved only in your browser)
+**[Try the live demo](https://saahilkapoorr.github.io/demos/relay/)** (no login, saved only in your browser)
+
+The live demo is a single static page, [demo/index.html](demo/index.html). You can set it up with your own company and accounts, and everything it writes comes from templates and fixed rules. No AI model is called. The app described below is the separate version that can use OpenAI.
 
 Give it your product and ideal customer profile and Relay runs a five-step AI playbook that produces a prospecting plan and draft outreach. Built for technology, insurance and other sales teams.
 
