@@ -1,6 +1,6 @@
 # Relay: GTM agent workspace
 
-**[Try the live demo](https://saahilkapoorr.github.io/demos/relay/)** (no login, saved only in your browser)
+**[Try the live demo](https://saahilkapoor-gtm.github.io/demos/relay/)** (no login, saved only in your browser)
 
 The live demo is a single static page, [demo/index.html](demo/index.html). You can set it up with your own company and accounts, and everything it writes comes from templates and fixed rules. No AI model is called. The app described below is the separate version that can use OpenAI.
 
@@ -28,7 +28,7 @@ You need Node.js 22.9+, [pnpm](https://pnpm.io/installation), PostgreSQL (Docker
 **Demo mode:** with no key, every playbook still runs and returns sample steps built from templates and your inputs, labelled as demo output. No AI model is called. Unix shell (macOS, Linux, or WSL).
 
 ```bash
-git clone https://github.com/saahilkapoorr/relay-gtm.git
+git clone https://github.com/saahilkapoor-gtm/relay-gtm.git
 cd relay-gtm
 pnpm install
 docker compose up -d
