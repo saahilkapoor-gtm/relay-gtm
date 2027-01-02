@@ -2,7 +2,7 @@
 
 **[Try the live demo](https://saahilkapoor-gtm.github.io/demos/relay/)** (no login, saved only in your browser)
 
-The live demo is a single static page, [demo/index.html](demo/index.html). You can set it up with your own company and accounts, and everything it writes comes from templates and fixed rules. No AI model is called. The app described below is the separate version that can use OpenAI.
+The live demo is a single static page, [demo/index.html](demo/index.html). You can set it up with your own company and accounts, and drafts come from templates and fixed rules. An optional AI rewrite sends one message to an AI model, only when you ask. The app described below is the separate version that can use OpenAI.
 
 ![Screenshot of the live demo](https://saahilkapoor-gtm.github.io/images/relay.png)
 
